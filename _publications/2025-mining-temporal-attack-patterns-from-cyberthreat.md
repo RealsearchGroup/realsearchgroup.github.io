@@ -4,5 +4,5 @@ authors: Md Rayhanur Rahman, Brandon Wroblewski, Quinn Matthews, Brantley Morgan
 year: 2025
 venue: Knowledge and Information Systems
 type: article
-link: https://doi.org/10.1016/j.cose.2026.105042
+link: https://link.springer.com/article/10.1007/s10115-025-02491-6
 ---
