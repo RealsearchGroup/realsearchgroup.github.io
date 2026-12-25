@@ -6,5 +6,5 @@ year: 2025
 venue: ACM Workshop on Software Supply Chain Offensive Research and Ecosystem Defenses
   (SCORED)
 type: inproceedings
-link: https://doi.org/10.48550/arXiv.2509.08083
+link: https://dl.acm.org/doi/full/10.1145/3733827.3765526
 ---

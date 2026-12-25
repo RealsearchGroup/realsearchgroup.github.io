@@ -1,6 +1,6 @@
 ---
 title: 'Establishing a baseline for measuring advancement in the science of security:
-  an analysis of the 2015 {IEEE} security {\&} privacy proceedings'
+  an analysis of the 2015 IEEE Security & Privacy proceedings'
 authors: Jeffrey C. Carver, Morgan Burcham, Sedef Akinli Ko{\c{c}}ak, Ayse Bener,
   Michael Felderer, Matthias Gander, Jason King, Jouni Markkula, Markku Oivo, Clemens
   Sauerwein, Laurie Williams
