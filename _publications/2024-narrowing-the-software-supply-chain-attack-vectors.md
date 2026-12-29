@@ -1,7 +1,6 @@
 ---
-title: 'Narrowing the Software Supply Chain Attack Vectors: The SSDF Is Wonderful
-  but not Enough'
-authors: Laurie Williams
+title: "Narrowing the Software Supply Chain Attack Vectors: The SSDF Is Wonderful but not Enough"
+authors: "Laurie Williams"
 year: 2024
 venue: "IEEE Security & Privacy"
 type: article
