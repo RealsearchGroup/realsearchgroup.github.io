@@ -1,4 +1,5 @@
 ---
+published: false
 name: Eric Helms
 role: ms
 image: "/img/people/eric-helms.jpg"

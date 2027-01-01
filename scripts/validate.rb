@@ -59,9 +59,6 @@ end
 
 known = people.flat_map { |p| [p['name'], *Array(p['aliases'])] }.compact
 
-# ---- projects (for the optional "project:" tag on publications)
-projects = Dir[File.join(ROOT, '_projects', '*.md')].map { |f| File.basename(f, '.md') }
-
 # ---- publications
 seen = {}
 pub_files = Dir[File.join(ROOT, '_publications', '*.md')].sort
@@ -80,9 +77,6 @@ pub_files.each do |f|
   end
   if d['link'] && d['link'].to_s !~ %r{\Ahttps?://}
     err(f, %("link" must start with http:// or https:// (found "#{d['link']}")))
-  end
-  if d['project'] && !projects.include?(d['project'])
-    err(f, %(project "#{d['project']}" does not match any file in _projects/ (use the file name without .md)))
   end
   if !blank?(d['authors']) && known.none? { |n| d['authors'].to_s.include?(n) }
     warn_(f, 'none of the authors match a person in _people/ (fine for outside authors; ' \

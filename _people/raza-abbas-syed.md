@@ -1,4 +1,5 @@
 ---
+published: false
 name: Raza Abbas Syed
 role: ms
 image: "/img/people/raza-abbas-syed.jpg"

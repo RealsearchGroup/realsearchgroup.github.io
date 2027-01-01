@@ -27,10 +27,8 @@
                     {% assign itemshorturl = item.link | replace:'.html','' %}
                     {% assign active = '' %}
                     {% if itemshorturl == shorturl %}{% assign active = 'active' %}{% endif %}
-                    {% if item.title == 'Research' and page.layout == 'project' %}{% assign active = 'active' %}{% endif %}
                     {% if item.title == 'People' and page.layout == 'person' %}{% assign active = 'active' %}{% endif %}
                     {% if item.title == 'Gallery' and page.layout == 'picture' %}{% assign active = 'active' %}{% endif %}
-                    {% if item.title == 'News' and page.layout == 'post' %}{% assign active = 'active' %}{% endif %}
                     <li>
                         <a class="nav-link {{ active }}" href="{{ site.base }}{{ item.link }}"{% if active != '' %} aria-current="page"{% endif %}>{{ item.title }}</a>
                     </li>
@@ -41,7 +39,7 @@
     </header>
 
     <main class="container page-content page-{{ page.layout }}">
-        {% unless page.layout == 'project' or page.layout == 'picture' or page.layout == 'person' or page.layout == 'post' %}
+        {% unless page.layout == 'picture' or page.layout == 'person' %}
         {% if page.image %}
         {% capture page_img %}{% include img-url.html src=page.image %}{% endcapture %}
         <img src="{{ page_img | strip }}" alt="{{ page.title }}" class="img-fluid mx-auto d-block mb-4 page-image" />

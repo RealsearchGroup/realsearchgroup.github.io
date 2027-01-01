@@ -4,45 +4,71 @@ title: Home
 notitle: true
 ---
 
-<div class="jumbotron hero">
+<section class="hero">
     <p>
         The Realsearch group envisions a future where trustworthy software-intensive systems improve the quality of people's lives. These systems will be created by a diverse community of software engineers that will employ methodologies based upon sound scientific research that is disseminated through freely-available, open resources. We envision software developers and researchers partnering to improve the capability of the software industry to efficiently produce trustworthy systems.
     </p>
-</div>
-
-<section>
-    <h2>News</h2>
-    <ul class="news list-unstyled">
-        {% for post in site.posts limit: site.front_page_news %}
-            {% include news-item.html item=post %}
-        {% endfor %}
-    </ul>
-    {% assign numposts = site.posts | size %}
-    {% if numposts >= 1 %}
-        <p>
-            <span class="fa fa-fw fa-history"></span>
-            <a href="{{ site.base }}/blog.html">Older posts&hellip;</a>
-        </p>
-    {% endif %}
 </section>
 
-<section>
-    <h2>Research</h2>
-    <div class="card-grid">
-        {% comment %}
-        Sort the projects by date, putting those without dates last
-        {% endcomment %}
-        {% assign projects_by_date = site.projects | sort: 'last-updated', 'first' %}
-        {% assign projects_by_date = projects_by_date | reverse %}
-        {% for p in projects_by_date %}
-            {% if p.status != "inactive" %}
-                {% include project-card.html project=p %}
-            {% endif %}
-        {% endfor %}
+{% assign faculty = site.people | where: "role", "faculty" %}
+{% assign grads = site.people | where: "role", "grad" %}
+{% assign postdocs = site.people | where: "role", "postdoc" %}
+{% assign alumni = site.people | where: "role", "alum" %}
+
+{% if faculty.size > 0 %}
+<section class="role-section">
+    <h2 class="role-title">Faculty</h2>
+    <div class="people-grid">
+        {% for person in faculty %}{% include person-card.html person=person %}{% endfor %}
     </div>
 </section>
+{% endif %}
 
-<section id="people">
-    <h2>People</h2>
-    {% include people-directory.html %}
+{% if postdocs.size > 0 %}
+<section class="role-section">
+    <h2 class="role-title">Post Docs</h2>
+    <div class="people-grid">
+        {% for person in postdocs %}{% include person-card.html person=person %}{% endfor %}
+    </div>
 </section>
+{% endif %}
+
+{% if grads.size > 0 %}
+<section class="role-section">
+    <h2 class="role-title">PhD Students</h2>
+    <div class="people-grid">
+        {% for person in grads %}{% include person-card.html person=person %}{% endfor %}
+    </div>
+</section>
+{% endif %}
+
+{% assign recent_pubs = site.publications | sort: "year" | reverse %}
+{% if recent_pubs.size > 0 %}
+<section class="role-section">
+    <h2 class="role-title">Publications</h2>
+    <ul class="pub-list recent-pubs">
+        {% for pub in recent_pubs limit: site.front_page_pubs %}
+            <li class="pub recent-pub">
+                <span class="recent-pub-year">{{ pub.year }}</span>
+                <div class="recent-pub-body">
+                    <div class="pub-title">{% if pub.link %}<a href="{{ pub.link }}" target="_blank" rel="noopener">{{ pub.title }}</a>{% else %}{{ pub.title }}{% endif %}</div>
+                    <div class="pub-authors">{{ pub.authors }}</div>
+                    <div class="pub-venue">{{ pub.venue }}</div>
+                </div>
+            </li>
+        {% endfor %}
+    </ul>
+</section>
+{% endif %}
+
+{% if alumni.size > 0 %}
+<section class="role-section">
+    <h2 class="role-title">Alumni</h2>
+    {% assign with_left = alumni | where_exp: "p", "p.left" | sort: "left" | reverse %}
+    {% assign without_left = alumni | where_exp: "p", "p.left == nil" | sort: "order" %}
+    <ul class="alumni-list">
+        {% for person in with_left %}{% include alumni-item.html person=person %}{% endfor %}
+        {% for person in without_left %}{% include alumni-item.html person=person %}{% endfor %}
+    </ul>
+</section>
+{% endif %}

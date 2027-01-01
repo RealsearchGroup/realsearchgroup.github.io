@@ -1,4 +1,5 @@
 ---
+published: false
 name: Monica Metro
 role: ms
 image: /img/people/monica-metro.jpg

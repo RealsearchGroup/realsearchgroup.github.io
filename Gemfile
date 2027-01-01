@@ -3,3 +3,5 @@ source "https://rubygems.org"
 gem "jekyll", "~> 4.3"
 gem "webrick", "~> 1.8"
 gem "kramdown-parser-gfm"
+
+gem "bigdecimal", "~> 4.1"

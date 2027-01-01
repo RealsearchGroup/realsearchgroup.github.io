@@ -139,72 +139,44 @@ section { margin-bottom: 2.5rem; }
     .footer-dept { text-align: center; }
 }
 
-// ---- Home
+// ---- Home hero
 .hero {
-    background: $pink-dark;
-    color: #fff;
-    border-radius: 6px;
-    padding: 1.75rem 2rem;
-    margin-bottom: 3rem;
-    font-size: 1.25rem;
-    line-height: 1.65;
-    text-align: left;
-    p { margin: 0; }
+    padding: 3rem 0 2.5rem;
+    margin-bottom: 1rem;
+    max-width: 46rem;
+    border-left: 3px solid $pink;
+    padding-left: 1.75rem;
+    p {
+        font-size: 1.2rem;
+        line-height: 1.7;
+        color: #333;
+        margin: 0;
+    }
+}
+@media (max-width: 575.98px) {
+    .hero { padding: 1.5rem 0 1.5rem 1rem; p { font-size: 1.05rem; } }
 }
 
 h2.section-title, section > h2, #people > h2 { margin-bottom: 1.25rem; }
 
-// News: plain rows separated by hairlines
-ul.news {
-    .date { color: $muted; font-weight: 600; font-size: .9rem; }
-    > li {
-        margin: 0;
-        padding: 1.1rem 0;
-        border-top: $rule;
-        &:last-child { border-bottom: $rule; }
-    }
-    h5 { font-size: 1.1rem; margin: .15rem 0 .35rem; }
-}
-
-// ---- Research: image beside text, rows divided by hairlines
-.card-grid { display: block; border-bottom: $rule; }
-.project-card {
+// Recent publications on home: compact year-in-gutter list
+.recent-pubs { list-style: none; margin: 0; padding: 0; }
+.recent-pub {
     display: grid;
-    grid-template-columns: 220px 1fr;
-    gap: 0 1.75rem;
-    align-items: start;
-    padding: 1.5rem 0;
-    border: 0;
+    grid-template-columns: 80px 1fr;
+    gap: 0 1rem;
+    padding: 1.1rem 0;
     border-top: $rule;
-    border-radius: 0;
-    background: none;
-    .card-media {
-        display: block;
-        aspect-ratio: 4 / 3;
-        background: #f6f6f6;
-        overflow: hidden;
-        img { width: 100%; height: 100%; object-fit: cover; }
-    }
-    .card-body { display: flex; flex-direction: column; padding: 0; }
-    .card-title { font-size: 1.3rem; margin: 0 0 .2rem; a { color: $text; &:hover { color: $pink; text-decoration: none; } } }
-    .card-subtitle { margin-top: 0; font-size: .95rem; color: $muted; font-weight: 500; margin-bottom: .6rem; }
-    .card-text { color: #333; p:last-child { margin-bottom: .6rem; } }
-    &.no-media { grid-template-columns: 1fr; }
-}
-.card-more { font-weight: 600; font-size: .95rem; }
-.status-badge {
-    align-self: flex-start;
-    font-size: .7rem;
-    font-weight: 700;
-    letter-spacing: .06em;
-    text-transform: uppercase;
-    color: $pink;
-    margin-bottom: .25rem;
-    &.status-sleeping { color: $muted; }
+    &:last-child { border-bottom: $rule; }
+    .recent-pub-year { font-weight: 700; color: $pink; font-size: 1rem; }
+    .pub-title { font-weight: 600; margin-bottom: .1rem; a { color: $text; &:hover { color: $pink; } } }
+    .pub-authors { font-size: .95rem; color: #444; }
+    .pub-venue { font-size: .88rem; color: $muted; font-style: italic; }
 }
 @media (max-width: 575.98px) {
-    .project-card { grid-template-columns: 1fr; .card-media { margin-bottom: 1rem; } }
+    .recent-pub { grid-template-columns: 1fr; .recent-pub-year { margin-bottom: .2rem; } }
 }
+
 .page-image { max-width: 400px; }
 .rounded-photo { border-radius: 4px; }
 
@@ -547,8 +519,6 @@ svg { vertical-align: middle; }
     h2:first-child { margin-top: 0; }
     li { margin-bottom: .4rem; }
 }
-.project-pubs, .project-people { margin-top: 3rem; max-width: none; }
-
 .picture-page {
     display: grid;
     grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
@@ -582,24 +552,4 @@ img { max-width: 100%; }
 }
 @media (max-width: 575.98px) {
     .pub-controls { position: static; }
-    ul.news .row .col-sm-2 { margin-top: .75rem; }
 }
-
-// ---- News post
-.news-post { max-width: 46rem; }
-.news-back { font-size: .9rem; font-weight: 600; }
-.news-post-title { font-size: 2.1rem; line-height: 1.25; margin: 1.1rem 0 .6rem; }
-.news-post-date { color: $muted; font-size: .95rem; margin-bottom: 1.75rem; padding-bottom: 1.25rem; border-bottom: $rule; .fa { color: $pink; } }
-.news-post-image { max-width: 220px; margin-bottom: 1.5rem; display: block; }
-.news-post-body { font-size: 1.1rem; line-height: 1.75; }
-.news-pager {
-    display: flex;
-    justify-content: space-between;
-    gap: 1.5rem;
-    margin-top: 3rem;
-    padding-top: 1.25rem;
-    border-top: $rule;
-    a { display: block; max-width: 48%; font-weight: 600; line-height: 1.35; span { display: block; font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; color: $muted; font-weight: 500; margin-bottom: .2rem; } }
-    .news-older { text-align: right; margin-left: auto; }
-}
-@media (max-width: 575.98px) { .news-post-title { font-size: 1.6rem; } .news-pager { flex-direction: column; a { max-width: none; } .news-older { text-align: left; margin-left: 0; } } }

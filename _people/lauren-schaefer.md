@@ -1,4 +1,5 @@
 ---
+published: false
 name: Lauren Schaefer
 role: ms
 image: /img/people/lauren-schaefer.jpg

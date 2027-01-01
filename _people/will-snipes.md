@@ -1,4 +1,5 @@
 ---
+published: false
 name: Will Snipes
 role: ms
 image: /img/people/will-snipes.jpg
